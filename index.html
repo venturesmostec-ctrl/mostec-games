@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MOSTEC GAMES — discover original games, follow upcoming releases and explore our studio.">
+  <meta name="theme-color" content="#090a12">
+  <title>MOSTEC GAMES — Play Beyond Limits</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="MOSTEC Games home">
+      <span class="brand-mark">M<span>+</span></span>
+      <span class="brand-name">MOSTEC <b>GAMES</b><small>PLAY BEYOND LIMITS</small></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <nav class="main-nav" id="mainNav">
+      <a href="#games">Games</a>
+      <a href="#upcoming">Coming soon</a>
+      <a href="#about">About us</a>
+      <a href="#studio">Our studio</a>
+      <a href="#news">Updates</a>
+      <a class="nav-cta" href="#contact">Connect with us <span>↗</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-grid"></div>
+      <div class="hero-content">
+        <div class="eyebrow"><span class="pulse"></span> INDEPENDENT GAME STUDIO · BUILT FOR EVERY PLAYER</div>
+        <h1>PLAY<br><span>BEYOND</span><br>LIMITS<span class="period">.</span></h1>
+        <p class="hero-copy">New worlds. Bold ideas. Unforgettable play.<br>Welcome to the home of MOSTEC GAMES.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="games/bano/index.html">▶ PLAY BANO</a>
+          <a class="button button-ghost" href="#games">EXPLORE OUR GAMES <span>↗</span></a>
+          <a class="button button-ghost" href="#studio">MEET THE STUDIO</a>
+        </div>
+        <div class="hero-footnote"><span class="line"></span> CREATIVITY IN EVERY FRAME. POSSIBILITY IN EVERY GAME.</div>
+      </div>
+      <div class="hero-art" aria-label="Abstract futuristic game artwork">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        <div class="hero-core"><div class="core-inner">M<span>+</span></div></div>
+        <div class="hero-chip chip-top">INDEPENDENT<br><b>BY DESIGN</b></div>
+        <div class="hero-chip chip-bottom"><b>001</b><br>THE NEXT LEVEL</div>
+        <div class="hero-cross cross-one">+</div><div class="hero-cross cross-two">+</div>
+      </div>
+      <div class="hero-bottom"><span>SCROLL TO DISCOVER</span><span class="scroll-mark">↓</span><span class="hero-index">01 / 04</span></div>
+    </section>
+
+    <section class="ticker" aria-label="Studio motto">
+      <div class="ticker-track"><span>CREATE WORLDS</span><i>✳</i><span>CHALLENGE LIMITS</span><i>✳</i><span>PLAY YOUR WAY</span><i>✳</i><span>CREATE WORLDS</span><i>✳</i><span>CHALLENGE LIMITS</span><i>✳</i><span>PLAY YOUR WAY</span><i>✳</i></div>
+    </section>
+
+    <section class="section games-section" id="games">
+      <div class="section-heading">
+        <div><div class="eyebrow">THE PLAYGROUND</div><h2>DISCOVER <span>OUR GAMES</span></h2></div>
+        <p>Explore the MOSTEC GAMES universe. Our catalogue will grow as we create and release original experiences.</p>
+      </div>
+      <div class="catalog-tools">
+        <label class="search-box"><span>⌕</span><input id="gameSearch" type="search" placeholder="Search games..." aria-label="Search games"></label>
+        <div class="filter-group" role="group" aria-label="Filter games">
+          <button class="filter active" data-filter="all">All games</button>
+          <button class="filter" data-filter="available">Available</button>
+          <button class="filter" data-filter="upcoming">Upcoming</button>
+        </div>
+      </div>
+      <div class="game-grid" id="gameGrid" aria-live="polite"></div>
+      <div class="empty-state" id="emptyState" hidden>No games match that search. Try another title.</div>
+      <p class="catalog-note" id="catalogNote"><span>ⓘ</span> Game availability and download links are shown only after a tested build is published.</p>
+    </section>
+
+    <section class="upcoming-section" id="upcoming">
+      <div class="upcoming-glow"></div>
+      <div class="section section-upcoming">
+        <div class="upcoming-copy">
+          <div class="eyebrow"><span class="pulse"></span> WHAT'S NEXT</div>
+          <h2>THE FUTURE<br>IS <span>LOADING.</span></h2>
+          <p>We're at the beginning of our journey. Follow our progress as ideas become prototypes, prototypes become games, and games reach players.</p>
+          <a class="button button-primary" href="#contact">GET IN TOUCH <span>↗</span></a>
+        </div>
+        <div class="release-panel">
+          <div class="panel-top"><span>DEVELOPMENT BOARD</span><span class="live-dot">● EARLY STAGE</span></div>
+          <div class="release-row"><span class="release-number">01</span><div><b>PROJECT STRIKER</b><small>Sports · Concept development</small></div><span class="release-status">IN PROGRESS</span></div>
+          <div class="release-row"><span class="release-number">02</span><div><b>PROJECT FRONTIER</b><small>Adventure · Concept development</small></div><span class="release-status">PLANNING</span></div>
+          <div class="release-row"><span class="release-number">03</span><div><b>PROJECT GRIDSTATE</b><small>Strategy · Concept development</small></div><span class="release-status">PLANNING</span></div>
+          <div class="panel-bottom">Release dates will be announced when confirmed.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section studio-section" id="studio">
+      <div class="studio-visual"><div class="studio-frame"><div class="studio-monogram">M<span>+</span></div><div class="studio-frame-caption">INDEPENDENT THINKING.<br>LIMITLESS CREATIVITY.</div></div><div class="studio-stamp">EST. <b>2026</b><br>KENYA</div></div>
+      <div class="studio-copy"><div class="eyebrow">WHO WE ARE</div><h2>SMALL STUDIO.<br><span>BIG IMAGINATION.</span></h2><p>MOSTEC GAMES is an independent game-studio initiative focused on creating original interactive experiences. We're building from the ground up, learning, experimenting and developing our first projects.</p><p>Our ambition is global. Our starting point is curiosity, creativity and a commitment to making games worth playing.</p><div class="studio-values"><div><b>01</b><span>ORIGINAL IDEAS</span></div><div><b>02</b><span>PLAYER FIRST</span></div><div><b>03</b><span>ALWAYS LEARNING</span></div></div></div>
+    </section>
+
+
+    <section class="founder-section" id="about">
+      <div class="founder-inner">
+        <div class="founder-heading">
+          <div class="eyebrow">THE STORY BEHIND MOSTEC</div>
+          <h2>ONE JOURNEY.<br><span>LIMITLESS HORIZONS.</span></h2>
+          <p class="founder-lead">Every big idea begins somewhere. This one began in Kenya.</p>
+        </div>
+        <div class="founder-story">
+          <div class="founder-copy">
+            <div class="founder-kicker">MEET THE FOUNDER</div>
+            <h3>MOSES MURIITHI KIHARA <span>— MOSTEC</span></h3>
+            <p>Born in Kenya, Moses Muriithi Kihara — popularly known as <strong>Mostec</strong> — is the mind behind the MOSTEC vision: a determination to turn curiosity into skills, ideas into technology, and ambitious dreams into things people can experience.</p>
+            <p>His journey began in the classrooms of <strong>Kanjuri Primary School</strong>, then continued at <strong>Kanjuri High School</strong>. Those chapters form part of the foundation of a story that is still being written.</p>
+            <p>Rather than waiting for perfect equipment, perfect conditions or the perfect moment, Moses chose to begin with what he had: a computer, a willingness to learn, and the courage to experiment. That spirit is at the heart of MOSTEC — start where you are, keep building, and let the work grow beyond the limits of your starting point.</p>
+            <p>Today, that vision is taking shape through MOSTEC GAMES and projects such as BANO 3D. The goal is not simply to create games; it is to build a lasting technology brand with a Kenyan starting point and a global outlook.</p>
+            <p class="founder-signoff">The journey is only beginning. <strong>The next chapter is being built.</strong></p>
+          </div>
+          <div class="founder-mark-panel">
+            <div class="founder-monogram">M<span>+</span></div>
+            <div class="founder-mark-caption">MOSES MURIITHI KIHARA<br><b>FOUNDER · MOSTEC</b></div>
+            <div class="founder-origin">BORN IN KENYA <span>✦</span> BUILDING FOR THE WORLD</div>
+          </div>
+        </div>
+        <div class="school-journey">
+          <div class="school-heading"><div class="eyebrow">WHERE THE STORY BEGAN</div><h3>THE SCHOOLS THAT SHAPED THE JOURNEY</h3><p>Two important chapters in the founder's education.</p></div>
+          <div class="school-grid">
+            <article class="school-card school-primary">
+              <img src="assets/images/kanjuri-primary.jpg" alt="Sign at Kanjuri Primary and Junior Secondary School" loading="lazy">
+              <div class="school-card-copy"><small>CHAPTER ONE · PRIMARY EDUCATION</small><h4>Kanjuri Primary School</h4><p>One of the first chapters in Moses's educational journey, in Mathira, Nyeri County, Kenya.</p><em>Photograph provided by the founder.</em></div>
+            </article>
+            <article class="school-card">
+              <img src="assets/images/kanjuri-high.webp" alt="Entrance gate and school buildings at Kanjuri High School" loading="lazy">
+              <div class="school-card-copy"><small>CHAPTER TWO · SECONDARY EDUCATION</small><h4>Kanjuri High School</h4><p>The next chapter of the journey, at Kanjuri High School in the Karatina area of Nyeri County.</p><em>Photograph provided by the founder.</em></div>
+            </article>
+          </div>
+        </div>
+        <div class="founder-last-line">FROM KENYA, WITH BIG IDEAS. <span>THE STORY CONTINUES.</span></div>
+      </div>
+    </section>
+
+    <section class="updates-section" id="news">
+      <div class="section updates-inner">
+        <div><div class="eyebrow">FROM THE DEVELOPMENT DESK</div><h2>STAY IN THE <span>LOOP.</span></h2><p>Want to hear about new projects, development milestones and launch announcements?</p></div>
+        <div class="updates-card"><div class="updates-icon">✳</div><h3>BE PART OF THE JOURNEY</h3><p>Follow our Instagram or send us an email. We'll share updates as projects progress.</p><a class="button button-primary" href="https://www.instagram.com/mostecgames/" target="_blank" rel="noopener noreferrer">FOLLOW @MOSTECGAMES <span>↗</span></a></div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+      <div class="section contact-inner">
+        <div class="eyebrow">LET'S CONNECT</div>
+        <h2>HAVE A <span>GOOD IDEA?</span></h2>
+        <p>Questions, feedback, collaboration ideas or just want to follow the journey? We'd love to hear from you.</p>
+        <div class="contact-actions"><a class="button button-primary" href="mailto:venturesmostec@gmail.com?subject=MOSTEC%20GAMES%20Enquiry">EMAIL THE STUDIO <span>↗</span></a><a class="button button-ghost" href="https://www.instagram.com/mostecgames/" target="_blank" rel="noopener noreferrer">INSTAGRAM <span>↗</span></a></div>
+        <div class="contact-details"><div><small>EMAIL</small><a href="mailto:venturesmostec@gmail.com">venturesmostec@gmail.com</a></div><div><small>INSTAGRAM</small><a href="https://www.instagram.com/mostecgames/" target="_blank" rel="noopener noreferrer">@mostecgames ↗</a></div></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="#home"><span class="brand-mark">M<span>+</span></span><span class="brand-name">MOSTEC <b>GAMES</b><small>PLAY BEYOND LIMITS</small></span></a>
+    <span class="footer-copy">© <span id="year"></span> MOSTEC GAMES. ALL RIGHTS RESERVED.</span>
+    <a class="back-top" href="#home">BACK TO TOP ↑</a>
+  </footer>
+  <script src="games.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
