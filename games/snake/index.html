@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101820">
+<title>MOSTEC SNAKE</title>
+<style>
+:root{color-scheme:dark;--bg:#101820;--panel:#1b2a35;--panel2:#243744;--gold:#e7b84f;--green:#72d6a0;--text:#f5f3ec;--muted:#aab8c0;--line:#3a505d}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#263c49 0,#101820 62%);color:var(--text);font:16px/1.45 Arial,Helvetica,sans-serif;display:flex;justify-content:center;padding:18px 12px 30px}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);border-radius:12px;padding:11px 15px;background:var(--panel2);color:var(--text);font-weight:700;touch-action:manipulation}button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}.primary{background:var(--gold);border-color:var(--gold);color:#18232b}.shell{width:min(900px,100%)}header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 2px 18px}.brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:2px}.mark{height:42px;width:42px;border:2px solid var(--gold);border-radius:13px;display:grid;place-items:center;color:var(--gold);font-size:24px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:3px}.tag{border:1px solid #78643a;color:var(--gold);border-radius:30px;padding:7px 11px;font-size:12px;font-weight:700}.layout{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:16px;align-items:start}.panel{background:linear-gradient(145deg,#203440,#172630);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:0 18px 50px #0004}.heading{text-align:center;margin:4px 0 14px}.heading h1{font-size:clamp(28px,5vw,42px);letter-spacing:3px;margin:0;color:var(--gold)}.heading p{margin:4px 0;color:var(--muted);font-size:13px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:12px}.stat{background:#101d26;border:1px solid #314653;border-radius:12px;padding:9px;text-align:center}.stat span{display:block;color:var(--muted);font-size:10px;letter-spacing:1.3px}.stat strong{font-size:22px}.board-wrap{position:relative;width:min(100%,570px);margin:auto;overflow:hidden;border:3px solid #415968;border-radius:14px;background:#0b151c;box-shadow:0 12px 30px #0006;touch-action:none}.board-wrap:before{content:"";display:block;padding-top:100%}canvas{position:absolute;inset:0;width:100%;height:100%;display:block}.overlay{position:absolute;inset:0;display:grid;place-items:center;background:#09131dcc;text-align:center;padding:20px}.overlay.hidden{display:none}.overlay-card{max-width:300px}.overlay h2{color:var(--gold);font-size:27px;margin:0 0 7px}.overlay p{color:#d1dbe0;margin:0 0 16px}.controls{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:13px}.side h3{margin:2px 0 12px;color:var(--gold);letter-spacing:1px}.side p{font-size:13px;color:var(--muted);margin:7px 0 14px}.side label{display:block;font-size:12px;color:var(--muted);margin:13px 0 6px}.side select{width:100%;padding:10px;background:#101d26;color:var(--text);border:1px solid var(--line);border-radius:10px}.side .full{width:100%;margin-top:8px}.tip{padding:11px;background:#101d26;border-radius:12px;color:var(--muted);font-size:12px;margin-top:14px}.mobile-pad{display:none;grid-template-columns:repeat(3,52px);grid-template-rows:repeat(2,46px);gap:6px;justify-content:center;margin:14px auto 0}.mobile-pad button{padding:0;font-size:19px}.mobile-pad .up{grid-column:2}.mobile-pad .left{grid-column:1;grid-row:2}.mobile-pad .down{grid-column:2;grid-row:2}.mobile-pad .right{grid-column:3;grid-row:2}footer{text-align:center;color:#83949d;font-size:11px;margin:17px 0 0;letter-spacing:1px}
+@media(max-width:680px){body{padding:12px 9px 24px}.layout{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1fr;gap:8px}.side h3,.side .tip{grid-column:1/-1}.side label{margin:4px 0}.side .full{margin:0}.mobile-pad{display:grid}.panel{padding:12px}.tag{font-size:10px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body><main class="shell">
+<header><div class="brand"><div class="mark">蛇</div><div>MOSTEC GAMES<small>PLAY • THINK • LEVEL UP</small></div></div><div class="tag">ARCADE SERIES</div></header>
+<div class="heading"><h1>MOSTEC SNAKE</h1><p>Eat. Grow. Don't crash. Chase your personal best.</p></div>
+<div class="layout">
+<section class="panel">
+<div class="stats"><div class="stat"><span>SCORE</span><strong id="score">0</strong></div><div class="stat"><span>BEST</span><strong id="best">0</strong></div><div class="stat"><span>LEVEL</span><strong id="level">1</strong></div></div>
+<div class="board-wrap" id="board"><canvas id="game" aria-label="Snake game board"></canvas><div class="overlay" id="overlay"><div class="overlay-card"><h2 id="overlayTitle">READY?</h2><p id="overlayText">Collect the glowing food and grow your snake. Use arrow keys or WASD.</p><button class="primary" id="start">▶ START GAME</button></div></div></div>
+<div class="controls"><button class="primary" id="pause">Ⅱ PAUSE</button><button id="restart">↻ RESTART</button><button id="sound">♫ SOUND ON</button></div>
+<div class="mobile-pad" aria-label="Touch direction controls"><button class="up" data-dir="up">▲</button><button class="left" data-dir="left">◀</button><button class="down" data-dir="down">▼</button><button class="right" data-dir="right">▶</button></div>
+</section>
+<aside class="panel side"><h3>GAME SETTINGS</h3><div><label for="difficulty">Difficulty</label><select id="difficulty"><option value="easy">Easy</option><option value="normal" selected>Normal</option><option value="hard">Hard</option></select></div><div><label for="theme">Snake style</label><select id="theme"><option value="classic">Classic green</option><option value="gold">MOSTEC gold</option><option value="ice">Ice blue</option></select></div><button class="full" id="how">HOW TO PLAY</button><button class="full" id="resetBest">RESET BEST SCORE</button><div class="tip">TIP: Plan your turns early. The snake gets faster as your score rises. On phones, swipe the board or use the direction pad.</div></aside>
+</div><footer>© MOSTEC • BUILT FOR THE LOVE OF PLAY</footer>
+</main>
+<script>
+(()=>{
+const canvas=document.getElementById('game'),ctx=canvas.getContext('2d'),board=document.getElementById('board');
+const $=id=>document.getElementById(id);const SIZE=24;let snake,food,dir,nextDir,score,best=Number(localStorage.getItem('mostecSnakeBest')||0),running=false,paused=false,over=true,timer=null,last=0,soundOn=true,audio=null;
+let cell=20,theme='classic';$('best').textContent=best;
+const colors={classic:['#72d6a0','#b8f4d1'],gold:['#e7b84f','#fff0b8'],ice:['#75c9ee','#d8f5ff']};
+function resize(){const rect=board.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(rect.width*dpr);canvas.height=canvas.width;ctx.setTransform(dpr,0,0,dpr,0,0);cell=rect.width/SIZE;draw()}
+new ResizeObserver(resize).observe(board);
+function fresh(){snake=[{x:8,y:12},{x:7,y:12},{x:6,y:12},{x:5,y:12}];dir={x:1,y:0};nextDir={...dir};score=0;placeFood();updateStats();draw()}
+function placeFood(){do{food={x:Math.floor(Math.random()*SIZE),y:Math.floor(Math.random()*SIZE)}}while(snake.some(p=>p.x===food.x&&p.y===food.y))}
+function updateStats(){$('score').textContent=score;$('best').textContent=best;$('level').textContent=1+Math.floor(score/5)}
+function speed(){const base={easy:165,normal:125,hard:92}[$('difficulty').value];return Math.max(55,base-score*2.1)}
+function draw(){if(!canvas.width)return;const w=canvas.clientWidth,h=canvas.clientHeight;ctx.clearRect(0,0,w,h);ctx.fillStyle='#0b151c';ctx.fillRect(0,0,w,h);ctx.strokeStyle='#ffffff0a';ctx.lineWidth=1;for(let i=1;i<SIZE;i++){ctx.beginPath();ctx.moveTo(i*cell,0);ctx.lineTo(i*cell,h);ctx.stroke();ctx.beginPath();ctx.moveTo(0,i*cell);ctx.lineTo(w,i*cell);ctx.stroke()}
+const foodX=(food.x+.5)*cell,foodY=(food.y+.5)*cell;ctx.shadowColor='#ff7868';ctx.shadowBlur=17;ctx.fillStyle='#ff7868';ctx.beginPath();ctx.arc(foodX,foodY,cell*.32,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;
+const [body,head]=colors[theme];snake.forEach((p,i)=>{const pad=i===0?2.2:3.2;ctx.fillStyle=i===0?head:body;ctx.shadowColor=body;ctx.shadowBlur=i===0?9:3;roundRect(ctx,p.x*cell+pad,p.y*cell+pad,cell-pad*2,cell-pad*2,cell*.25);ctx.fill()});ctx.shadowBlur=0;const p=snake[0];ctx.fillStyle='#14212a';const ex=(p.x+.5)*cell+dir.x*cell*.17-dir.y*cell*.17,ey=(p.y+.5)*cell+dir.y*cell*.17+dir.x*cell*.17;ctx.beginPath();ctx.arc(ex,ey,Math.max(1.5,cell*.055),0,7);ctx.fill()}
+function roundRect(c,x,y,w,h,r){c.beginPath();c.roundRect(x,y,w,h,r)}
+function tone(freq=500){if(!soundOn)return;try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();const o=audio.createOscillator(),g=audio.createGain();o.frequency.value=freq;o.type='sine';g.gain.value=.045;o.connect(g);g.connect(audio.destination);o.start();g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.12);o.stop(audio.currentTime+.13)}catch(e){}}
+function tick(){if(!running||paused)return;dir=nextDir;const head={x:snake[0].x+dir.x,y:snake[0].y+dir.y};if(head.x<0||head.y<0||head.x>=SIZE||head.y>=SIZE||snake.some((p,i)=>i>0&&p.x===head.x&&p.y===head.y)){end();return}snake.unshift(head);if(head.x===food.x&&head.y===food.y){score+=1;tone(720);if(score>best){best=score;localStorage.setItem('mostecSnakeBest',best)}placeFood();updateStats()}else snake.pop();draw();timer=setTimeout(tick,speed())}
+function start(){clearTimeout(timer);fresh();running=true;paused=false;over=false;$('overlay').classList.add('hidden');$('pause').textContent='Ⅱ PAUSE';tone(430);timer=setTimeout(tick,speed())}
+function end(){running=false;over=true;clearTimeout(timer);tone(160);$('overlayTitle').textContent='GAME OVER';$('overlayText').textContent='You scored '+score+'. Best score: '+best+'. Ready for another run?';$('start').textContent='↻ PLAY AGAIN';$('overlay').classList.remove('hidden')}
+function pause(){if(over)return;if(paused){paused=false;$('pause').textContent='Ⅱ PAUSE';timer=setTimeout(tick,speed())}else{paused=true;clearTimeout(timer);$('pause').textContent='▶ RESUME';$('overlayTitle').textContent='PAUSED';$('overlayText').textContent='Take a breath. Your snake is waiting.';$('start').textContent='▶ RESUME';$('overlay').classList.remove('hidden')}}
+function setDir(name){const d={up:{x:0,y:-1},down:{x:0,y:1},left:{x:-1,y:0},right:{x:1,y:0}}[name];if(!d||d.x===-dir.x&&d.y===-dir.y)return;nextDir=d;if(over){return}if(paused)return}
+document.addEventListener('keydown',e=>{const k=e.key.toLowerCase(),map={arrowup:'up',w:'up',arrowdown:'down',s:'down',arrowleft:'left',a:'left',arrowright:'right',d:'right'};if(map[k]){e.preventDefault();setDir(map[k])}else if(k===' '){e.preventDefault();if(over)start();else pause()}});
+document.querySelectorAll('[data-dir]').forEach(b=>b.addEventListener('click',()=>setDir(b.dataset.dir)));
+let touch=null;board.addEventListener('touchstart',e=>{const t=e.changedTouches[0];touch={x:t.clientX,y:t.clientY}},{passive:true});board.addEventListener('touchend',e=>{if(!touch)return;const t=e.changedTouches[0],dx=t.clientX-touch.x,dy=t.clientY-touch.y;if(Math.max(Math.abs(dx),Math.abs(dy))>18)setDir(Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up'));touch=null},{passive:true});
+$('start').onclick=()=>{if(paused){paused=false;running=true;$('overlay').classList.add('hidden');$('pause').textContent='Ⅱ PAUSE';timer=setTimeout(tick,speed())}else start()};
+$('pause').onclick=pause;$('restart').onclick=start;
+$('sound').onclick=()=>{soundOn=!soundOn;$('sound').textContent=soundOn?'♫ SOUND ON':'♫ SOUND OFF';if(soundOn)tone()};
+$('difficulty').onchange=()=>{if(running&&!paused){clearTimeout(timer);timer=setTimeout(tick,speed())}};
+$('theme').onchange=e=>{theme=e.target.value;draw()};
+$('how').onclick=()=>{ $('overlayTitle').textContent='HOW TO PLAY';$('overlayText').textContent='Use arrow keys or WASD, swipe on the board, or tap the direction pad. Eat the red food to grow. Avoid the walls and your own tail. Spacebar pauses the game.';$('start').textContent='GOT IT — PLAY';$('overlay').classList.remove('hidden');if(running&&!paused){paused=true;clearTimeout(timer);$('pause').textContent='▶ RESUME'}};
+$('resetBest').onclick=()=>{best=0;localStorage.removeItem('mostecSnakeBest');updateStats()};
+fresh();resize();
+})();
+</script></body></html>
