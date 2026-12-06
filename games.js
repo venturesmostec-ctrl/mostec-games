@@ -37,6 +37,22 @@ window.MOSTEC_GAMES = [
     notes: 'Online multiplayer uses PeerJS. Connection quality and smart-TV compatibility depend on the browser and network.'
   },
   {
+    id: 'mostec-snake',
+    title: 'MOSTEC SNAKE',
+    genre: 'Arcade / Classic Games',
+    status: 'available',
+    platform: 'Web browser · Desktop + Mobile',
+    version: '1.0',
+    size: 'Play in browser',
+    description: 'A polished arcade classic. Eat, grow and beat your personal best with responsive keyboard and touch controls.',
+    cover: '',
+    downloadUrl: '',
+    playUrl: 'games/snake/index.html',
+    releaseDate: 'Beta',
+    requirements: 'Modern browser; works offline after the page loads',
+    notes: 'Includes difficulty settings, three visual styles, sound toggle, pause, swipe controls and a locally saved best score.'
+  },
+  {
     id: 'project-striker',
     title: 'PROJECT STRIKER',
     genre: 'Sports',
