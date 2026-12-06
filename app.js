@@ -112,7 +112,7 @@
       const play = document.createElement('a');
       play.className = 'button button-primary';
       play.href = playUrl;
-      play.textContent = '▶ PLAY BANO';
+      play.textContent = '▶ PLAY ' + safeText(game.title, 'GAME').toUpperCase();
       actions.appendChild(play);
     }
     if (game.releaseDate) {
