@@ -15,7 +15,7 @@ window.MOSTEC_GAMES = [
     description: 'A visual mystery game with original illustrated scenes. Reveal each image frame by frame, identify the movie or story and compete with friends.',
     cover: '',
     downloadUrl: '',
-    playUrl: 'games/frame-by-frame/index.html',
+    playUrl: 'frame-by-frame.html',
     releaseDate: 'Beta',
     requirements: 'Modern browser; internet connection required for multiplayer',
     notes: 'Ten-question solo screening with personal-best tracking, plus room-code peer-to-peer watch parties. Host controls image reveals and round progression.'
