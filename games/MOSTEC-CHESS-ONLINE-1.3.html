@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101820">
+<title>MOSTEC CHESS</title>
+<style>
+:root{--bg:#101820;--panel:#192631;--panel2:#21323e;--gold:#e3b34f;--text:#f5f2e9;--muted:#aab6bd;--light:#e8dfc9;--dark:#78909a;--green:#58b78a;--red:#e27676}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#243744 0,#101820 58%);color:var(--text);font-family:Arial,Helvetica,sans-serif;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:13px 18px;font-weight:700}
+.shell{width:min(1100px,100%);margin:auto;padding:22px 16px 40px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:2px}.logo{width:42px;height:42px;border:2px solid var(--gold);border-radius:12px;display:grid;place-items:center;color:var(--gold);font-size:25px}
+.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:3px;margin-top:3px}
+.pill{color:var(--gold);border:1px solid #705d32;border-radius:30px;padding:8px 12px;font-size:12px}
+.panel{background:linear-gradient(145deg,rgba(34,51,63,.97),rgba(22,34,44,.97));border:1px solid #354957;border-radius:20px;padding:clamp(18px,3vw,30px);box-shadow:0 18px 55px #0005}
+.screen{display:none}.screen.active{display:block}
+.hero{text-align:center;padding:clamp(28px,7vw,70px) 12px}
+.hero .emblem{font-size:clamp(64px,12vw,100px);color:var(--gold);line-height:1.1}
+h1{font-size:clamp(34px,7vw,58px);letter-spacing:3px;margin:12px 0 8px}
+.sub{color:var(--muted);line-height:1.6;max-width:590px;margin:0 auto 25px}
+.primary{background:var(--gold);color:#17212a;min-width:180px}.secondary{background:#2a3d49;color:var(--text);border:1px solid #49606d}.quiet{background:transparent;color:var(--muted);border:1px solid #49606d}
+.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:22px}
+.choice{background:#1a2a35;border:1px solid #3b505d;border-radius:16px;padding:20px}
+.choice h3{margin:0 0 8px;color:var(--gold)}.choice p{color:var(--muted);font-size:14px;line-height:1.5;min-height:42px}
+.field{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.field input{flex:1;min-width:180px;background:#0f1a22;color:white;border:1px solid #526673;border-radius:10px;padding:13px;text-transform:uppercase}
+.note{color:var(--muted);font-size:13px;line-height:1.5}.status{margin-top:14px;padding:12px 14px;border-radius:10px;background:#12212b;color:#c8d5da;font-size:13px;min-height:42px}
+.status.good{border:1px solid #347b5d;color:#a8e3c5}.status.bad{border:1px solid #8a4848;color:#ffc1c1}
+.game-layout{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:20px;align-items:start}
+.board-wrap{width:min(100%,680px);margin:auto}
+.board{display:grid;grid-template-columns:repeat(8,1fr);aspect-ratio:1;border:7px solid #263b48;border-radius:10px;overflow:hidden;box-shadow:0 15px 35px #0006;touch-action:manipulation}
+.square{position:relative;display:grid;place-items:center;min-width:0;min-height:0;font-family:"Arial Unicode MS",Arial,sans-serif;font-size:clamp(24px,6.4vw,62px);line-height:1;user-select:none}
+.square.light{background:var(--light);color:#18232a}.square.dark{background:var(--dark);color:#18232a}
+.square.selected{outline:4px solid var(--gold);outline-offset:-4px}
+.square.target:after{content:"";position:absolute;width:22%;height:22%;border-radius:50%;background:#243c;pointer-events:none}
+.square.capture:after{width:75%;height:75%;background:transparent;border:5px solid #b14b4b}
+.square span:not(.coord){display:inline-block;transition:transform .24s cubic-bezier(.2,.8,.25,1);will-change:transform}.square .coord{position:absolute;font-size:10px;font-weight:bold;opacity:.65;left:4px;bottom:3px}
+.square.light .coord{color:#34434a}.square.dark .coord{color:#f4eee0}
+.piece-white{color:#fff;text-shadow:0 2px 2px #26343c,1px 0 #26343c,-1px 0 #26343c}
+.piece-black{color:#1a242a;text-shadow:0 1px 1px #fff8}
+.side{display:flex;flex-direction:column;gap:12px}
+.info{background:#14232d;border:1px solid #354a57;border-radius:14px;padding:15px}
+.info h3{margin:0 0 9px;color:var(--gold);font-size:14px;letter-spacing:1px}
+.turn{font-size:18px;font-weight:800}.muted{color:var(--muted);font-size:13px;line-height:1.5}
+.rowbtn{display:flex;gap:8px;flex-wrap:wrap}.rowbtn button{flex:1}
+#roomCode{font-weight:800;color:var(--gold);letter-spacing:1px;overflow-wrap:anywhere}
+.hidden{display:none!important}
+footer{text-align:center;color:#84939b;font-size:11px;margin-top:22px;letter-spacing:1.5px}
+@media(max-width:760px){.game-layout{grid-template-columns:1fr}.side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.side .wide{grid-column:1/-1}.shell{padding:14px 10px 28px}.board{border-width:4px}}
+@media(max-width:390px){.side{grid-template-columns:1fr}.side .wide{grid-column:auto}.square{font-size:clamp(21px,7vw,30px)}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header><div class="brand"><div class="logo">♞</div><div>MOSTEC<small>GAMES STUDIO</small></div></div><div class="pill">CHESS · ONLINE</div></header>
+
+<section id="home" class="screen active panel">
+  <div class="hero">
+    <div class="emblem">♔</div>
+    <h1>MOSTEC CHESS</h1>
+    <p class="sub">A clean, competitive chess experience. Create a room, share its code, and play across computers, phones and supported smart-TV browsers.</p>
+    <div class="actions"><button class="primary" id="playBtn">PLAY</button><button class="secondary" id="howBtn">HOW TO PLAY ONLINE</button></div>
+  </div>
+</section>
+
+<section id="lobby" class="screen panel">
+  <h2>Choose how to play</h2>
+  <p class="note">Online games connect two devices through a room code. The player who creates the room plays White.</p>
+  <div class="choice" style="margin:16px 0"><h3>PLAYER PROFILE</h3><p>Choose the username other players will see.</p><div class="field"><input id="usernameInput" maxlength="18" placeholder="Your username" autocomplete="nickname" style="text-transform:none"><button class="secondary" id="saveNameBtn">SAVE NAME</button></div><div class="note" id="profileStatus">Your username is saved on this device.</div></div>
+  <div class="choice" style="margin:16px 0"><h3>MATCH HISTORY</h3><div id="historyList" class="note">Your completed matches will appear here.</div></div>
+  <div class="cards">
+    <div class="choice"><h3>Play computer</h3><p>Challenge the MOSTEC computer opponent. You play White; the computer plays Black.</p><button class="primary" id="computerBtn">PLAY COMPUTER</button></div>
+    <div class="choice"><h3>Create a room</h3><p>Start a new match and share your room code with the other player.</p><button class="primary" id="createBtn">CREATE ROOM</button></div>
+    <div class="choice"><h3>Join a room</h3><p>Enter the room code shared by the player who created the match.</p><div class="field"><input id="joinCode" maxlength="30" placeholder="ENTER ROOM CODE" autocomplete="off"><button class="secondary" id="joinBtn">JOIN</button></div></div>
+  </div>
+  <div id="lobbyStatus" class="status">Choose Create Room or Join Room to begin.</div>
+  <div class="actions" style="margin-top:18px"><button class="quiet" id="backHome">BACK</button></div>
+</section>
+
+<section id="game" class="screen panel">
+  <div class="game-layout">
+    <div class="board-wrap"><div id="board" class="board" aria-label="Chess board"></div></div>
+    <aside class="side">
+      <div class="info wide"><h3>MATCH STATUS</h3><div class="turn" id="turnText">Waiting for opponent…</div><div class="muted" id="gameMessage">Create or join a room to play.</div></div>
+      <div class="info"><h3>YOUR SIDE</h3><div class="turn" id="mySide">—</div></div>
+      <div class="info"><h3>ROOM CODE</h3><div id="roomCode">—</div><div class="rowbtn" style="margin-top:10px"><button class="secondary" id="copyCode">COPY</button></div></div>
+      <div class="info wide" id="chatPanel"><h3>LIVE PLAYER CHAT</h3><div id="chatLog" class="muted" style="height:112px;overflow:auto;background:#0f1a22;border-radius:9px;padding:9px;margin-bottom:9px">Chat messages will appear here when both players are connected.</div><div class="field" style="margin-top:0"><input id="chatInput" maxlength="180" placeholder="Type a message…" autocomplete="off" style="text-transform:none"><button class="secondary" id="sendChat">SEND</button></div></div>
+      <div class="info wide" id="mostecAiPanel"><h3>MOSTEC AI · YOUR CHESS HELPER</h3><div id="aiLog" class="muted" style="height:118px;overflow:auto;background:#0f1a22;border-radius:9px;padding:10px;margin-bottom:9px;white-space:pre-wrap">My name is MOSTEC AI. I was developed by Moses Muriithi Kihara, and I will be your helper. Ask me about chess rules, tactics, the current position or how to improve.</div><div class="field" style="margin-top:0"><input id="aiInput" maxlength="180" placeholder="Ask MOSTEC AI…" autocomplete="off" style="text-transform:none"><button class="secondary" id="askAiBtn">ASK</button></div></div>
+      <div class="info wide"><h3>CONTROLS</h3><div class="muted">Tap a piece, then tap a highlighted square. On a computer, you can also use a mouse. Pawns promote to queens automatically.</div></div>
+      <div class="rowbtn wide"><button class="secondary" id="hintBtn">HINT</button><button class="secondary" id="soundBtn">SOUND: ON</button></div>
+      <div class="rowbtn wide"><button class="secondary" id="musicBtn">MUSIC: OFF</button><button class="secondary" id="flipBtn">FLIP BOARD</button><button class="quiet" id="leaveBtn">LEAVE</button></div>
+    </aside>
+  </div>
+</section>
+
+<section id="help" class="screen panel">
+  <h2>How online play works</h2>
+  <ol class="note" style="line-height:2"><li>One player selects <b>Create Room</b>.</li><li>Share the room code with the other player.</li><li>The other player opens MOSTEC CHESS on their device, selects <b>Join Room</b>, and enters the code.</li><li>White moves first. Tap a piece and then its destination square.</li></ol>
+  <p class="note">Both online players need an internet connection. Smart-TV support depends on the TV browser and whether it supports the required web features. The computer opponent runs locally in your browser.</p>
+  <div class="actions"><button class="secondary" id="helpBack">BACK</button></div>
+</section>
+<footer>MOSTEC CHESS · PLAY SMART · THINK AHEAD<br><span style="display:inline-block;margin-top:8px;letter-spacing:1px">CREATED BY MOSES MURIITHI KIHARA</span></footer>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js"></script>
+<script>
+(() => {
+ const $=id=>document.getElementById(id);
+ const screens=['home','lobby','game','help'];
+ function show(id){screens.forEach(s=>$(s).classList.toggle('active',s===id));}
+ let chess=null,peer=null,conn=null,side=null,room='',selected=null,legal=[],flipped=false,connected=false,mode='online',aiBusy=false,lastAnimation=null,hintMove=null;
+ let audioCtx=null,soundEnabled=true,musicEnabled=false,musicTimer=null,musicStep=0;
+ let playerName=localStorage.getItem('mostecChessUsername')||'Player',opponentName='Opponent',matchSaved=false;
+ $('usernameInput').value=playerName;
+ function saveUsername(){const n=$('usernameInput').value.trim().replace(/[^a-zA-Z0-9 _-]/g,'').slice(0,18);if(!n){$('profileStatus').textContent='Please enter a username.';return;}playerName=n;localStorage.setItem('mostecChessUsername',n);$('profileStatus').textContent='Username saved: '+n;}
+ function saveMatch(){if(matchSaved||!chess||!chess.game_over())return;matchSaved=true;const hist=JSON.parse(localStorage.getItem('mostecChessHistory')||'[]');hist.unshift({date:new Date().toLocaleString(),mode:mode,result:chess.in_checkmate()?(chess.turn()==='w'?'Black won':'White won'): 'Draw',opponent:mode==='computer'?'MOSTEC Computer':opponentName});localStorage.setItem('mostecChessHistory',JSON.stringify(hist.slice(0,12)));renderHistory();}
+ function renderHistory(){const el=$('historyList');const hist=JSON.parse(localStorage.getItem('mostecChessHistory')||'[]');el.innerHTML='';if(!hist.length){el.textContent='No completed matches yet.';return;}hist.slice(0,6).forEach(h=>{const d=document.createElement('div');d.style.marginBottom='7px';d.textContent=h.date+' · '+h.result+' · vs '+h.opponent;el.appendChild(d);});}
+ function audio(){if(!audioCtx){const AC=window.AudioContext||window.webkitAudioContext;if(AC)audioCtx=new AC();}if(audioCtx&&audioCtx.state==='suspended')audioCtx.resume();return audioCtx;}
+ function tone(freq,duration=.12,type='sine',volume=.045,delay=0){const a=audio();if(!a)return;const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(Math.min(volume*2.4,.22),a.currentTime+delay);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+delay+duration);o.connect(g);g.connect(a.destination);o.start(a.currentTime+delay);o.stop(a.currentTime+delay+duration);}
+ function playMoveSound(capture=false){if(!soundEnabled)return;tone(capture?185:330,.11,'triangle',.10);tone(capture?125:440,.14,'sine',.065,.035);}
+ function startMusic(){const a=audio();if(!a)return;musicEnabled=true;$('musicBtn').textContent='MUSIC: ON';if(musicTimer)return;const notes=[261.63,329.63,392,329.63,293.66,349.23,440,349.23];musicTimer=setInterval(()=>{if(!musicEnabled)return;tone(notes[musicStep%notes.length],.48,'sine',.025);musicStep++;},520);}
+ function stopMusic(){musicEnabled=false;$('musicBtn').textContent='MUSIC: OFF';if(musicTimer){clearInterval(musicTimer);musicTimer=null;}}
+ function animateLastMove(){
+   if(!lastAnimation)return;
+   const {from,to}=lastAnimation;const target=[...$('board').children].find(el=>el.dataset.square===to);
+   const source=[...$('board').children].find(el=>el.dataset.square===from);
+   if(target){const piece=target.querySelector('span:not(.coord)');if(piece){const a=source?.getBoundingClientRect(),b=target.getBoundingClientRect();if(a&&b){piece.style.transition='none';piece.style.transform=`translate(${a.left-b.left}px, ${a.top-b.top}px) scale(1.04)`;requestAnimationFrame(()=>requestAnimationFrame(()=>{piece.style.transition='transform .24s cubic-bezier(.2,.8,.25,1)';piece.style.transform='translate(0,0) scale(1)';}));}}}
+   lastAnimation=null;
+ }
+ const values={p:100,n:320,b:330,r:500,q:900,k:20000};
+ function evaluateBoard(){
+   let score=0;const board=chess.board();
+   for(let r=0;r<8;r++)for(let f=0;f<8;f++){const p=board[r][f];if(p)score+=(p.color==='b'?1:-1)*values[p.type];}
+   if(chess.in_check())score+=(chess.turn()==='w'?35:-35);
+   return score;
+ }
+ function minimax(depth,alpha,beta){
+   if(depth===0||chess.game_over())return evaluateBoard();
+   const moves=chess.moves({verbose:true});
+   if(chess.turn()==='b'){
+     let best=-Infinity;
+     for(const m of moves){chess.move({from:m.from,to:m.to,promotion:m.promotion||'q'});const score=minimax(depth-1,alpha,beta);chess.undo();best=Math.max(best,score);alpha=Math.max(alpha,best);if(beta<=alpha)break;}
+     return best;
+   }else{
+     let best=Infinity;
+     for(const m of moves){chess.move({from:m.from,to:m.to,promotion:m.promotion||'q'});const score=minimax(depth-1,alpha,beta);chess.undo();best=Math.min(best,score);beta=Math.min(beta,best);if(beta<=alpha)break;}
+     return best;
+   }
+ }
+ function showHint(){
+   if(!chess||chess.game_over()||!connected||chess.turn()!==side){gameMessage('Hints are available when it is your turn.');return;}
+   const moves=chess.moves({verbose:true});if(!moves.length)return;
+   let chosen=null,best=side==='w'?Infinity:-Infinity;
+   for(const m of moves){chess.move({from:m.from,to:m.to,promotion:m.promotion||'q'});const score=minimax(2,-Infinity,Infinity);chess.undo();if((side==='w'&&score<best)||(side==='b'&&score>best)){best=score;chosen=m;}}
+   hintMove=chosen;selected=null;legal=[];render();
+   if(chosen)gameMessage('Hint: consider moving '+chosen.from.toUpperCase()+' to '+chosen.to.toUpperCase()+'.');
+ }
+ function computerMove(){
+   if(mode!=='computer'||!chess||chess.game_over()||chess.turn()!=='b'||aiBusy)return;
+   aiBusy=true;gameMessage('MOSTEC Computer is thinking…');
+   setTimeout(()=>{
+     let best=-Infinity,bestMove=null;
+     const moves=chess.moves({verbose:true});
+     // Shuffle equal candidates so the computer does not repeat the same opening every game.
+     for(let i=moves.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[moves[i],moves[j]]=[moves[j],moves[i]];}
+     for(const m of moves){chess.move({from:m.from,to:m.to,promotion:m.promotion||'q'});const score=minimax(2,-Infinity,Infinity);chess.undo();if(score>best){best=score;bestMove=m;}}
+     if(bestMove){const played=chess.move({from:bestMove.from,to:bestMove.to,promotion:bestMove.promotion||'q'});lastAnimation={from:played.from,to:played.to};playMoveSound(!!played.captured);}
+     aiBusy=false;selected=null;legal=[];render();
+     if(!chess.game_over())gameMessage(chess.in_check()?'MOSTEC Computer played. Check!':'Your turn.'); 
+   },120);
+ }
+ const glyph={wk:'♔',wq:'♕',wr:'♖',wb:'♗',wn:'♘',wp:'♙',bk:'♚',bq:'♛',br:'♜',bb:'♝',bn:'♞',bp:'♟'};
+ function status(msg,type=''){const el=$('lobbyStatus');el.textContent=msg;el.className='status '+type;}
+ function gameMessage(msg){$('gameMessage').textContent=msg;}
+ function setTurn(){
+   if(!chess)return;
+   const over=chess.game_over();
+   if(over)saveMatch();
+   $('turnText').textContent=over?(chess.in_checkmate()?'Checkmate':chess.in_draw()?'Draw':'Game over'):(chess.turn()==='w'?'White to move':'Black to move');
+   if(over)gameMessage(chess.in_checkmate()?'The match is finished.': 'The match has ended.');
+   else if(chess.in_check())gameMessage('Check!');
+   else if(mode==='computer')gameMessage(chess.turn()==='w'?'Your turn.':'MOSTEC Computer to move.');
+   else gameMessage(connected?'You are connected. Make your move.':'Waiting for the other player to connect.');
+ }
+ function render(){
+   if(!chess)return;
+   const b=$('board');b.innerHTML='';
+   const files=flipped?['h','g','f','e','d','c','b','a']:['a','b','c','d','e','f','g','h'];
+   const ranks=flipped?[1,2,3,4,5,6,7,8]:[8,7,6,5,4,3,2,1];
+   ranks.forEach((rank,ri)=>files.forEach((file,fi)=>{
+     const sq=file+rank, piece=chess.get(sq), el=document.createElement('div');
+     const light=((files.indexOf(file)+(rank-1))%2===1);
+     el.className='square '+(light?'light':'dark');el.dataset.square=sq;
+     if(selected===sq)el.classList.add('selected');
+     if(hintMove&&(hintMove.from===sq||hintMove.to===sq))el.classList.add('selected');
+     if(legal.some(m=>m.to===sq))el.classList.add(piece?'capture':'target');
+     if(piece){const span=document.createElement('span');span.textContent=glyph[piece.color+piece.type];span.className=piece.color==='w'?'piece-white':'piece-black';el.appendChild(span);}
+     if(fi===0||ri===7){const c=document.createElement('span');c.className='coord';c.textContent=fi===0?rank:file;el.appendChild(c);}
+     el.addEventListener('click',()=>tapSquare(sq));b.appendChild(el);
+   }));
+   animateLastMove();
+   setTurn();
+ }
+ function tapSquare(sq){
+   if(!chess||!connected||chess.game_over()||chess.turn()!==side)return;
+   const p=chess.get(sq);
+   if(selected && legal.some(m=>m.to===sq)){
+     const move=chess.move({from:selected,to:sq,promotion:'q'});
+     selected=null;legal=[];hintMove=null;
+     if(move){lastAnimation={from:move.from,to:move.to};playMoveSound(!!move.captured);}
+     if(move&&conn&&conn.open)conn.send({type:'move',move:{from:move.from,to:move.to,promotion:move.promotion||'q'}});
+     render();if(mode==='computer')computerMove();return;
+   }
+   if(p&&p.color===side){hintMove=null;selected=sq;legal=chess.moves({square:sq,verbose:true});}
+   else{selected=null;legal=[];}
+   render();
+ }
+ function cleanup(){try{if(conn)conn.close();}catch(e){}try{if(peer)peer.destroy();}catch(e){}peer=null;conn=null;connected=false;room='';side=null;selected=null;legal=[];}
+ function startGame(){chess=new Chess();matchSaved=false;$('roomCode').textContent=room||'—';$('mySide').textContent=mode==='computer'?'WHITE':side==='w'?'WHITE':side==='b'?'BLACK':'—';selected=null;legal=[];flipped=side==='b';$('chatPanel').classList.toggle('hidden',mode==='computer');$('chatLog').innerHTML='';$('mostecAiPanel').classList.remove('hidden');$('aiLog').textContent='My name is MOSTEC AI. I was developed by Moses Muriithi Kihara, and I will be your helper. Ask me about chess rules, tactics, the current position or how to improve.';render();show('game');}
+ function addChat(who,message){const log=$('chatLog');const line=document.createElement('div');line.style.marginBottom='6px';const name=document.createElement('b');name.textContent=who+': ';const msg=document.createElement('span');msg.textContent=message;line.append(name,msg);log.appendChild(line);log.scrollTop=log.scrollHeight;}
+ function sendChat(){const input=$('chatInput');const message=input.value.trim();if(!message||mode!=='online'||!conn||!conn.open||!connected)return;conn.send({type:'chat',text:message});addChat('You',message);input.value='';}
+ function handleData(data){
+   if(!data||typeof data!=='object')return;
+   if(data.type==='profile'){opponentName=String(data.name||'Opponent').slice(0,18);$('turnText').textContent=opponentName+' connected';}
+   else if(data.type==='chat'){
+     addChat(opponentName,data.text);
+   }else if(data.type==='move'&&chess){
+     const m=chess.move(data.move);
+     if(!m){gameMessage('Received an invalid move.');return;}
+     lastAnimation={from:m.from,to:m.to};playMoveSound(!!m.captured);
+     selected=null;legal=[];hintMove=null;render();
+   }else if(data.type==='ready'){connected=true;gameMessage('Opponent connected. White moves first.');render();}
+   else if(data.type==='restart'){chess.reset();render();}
+ }
+ function createRoom(){
+   mode='online';
+   if(typeof Peer==='undefined'||typeof Chess==='undefined'){status('The online game libraries did not load. Check your internet connection, then reload this page.','bad');return;}
+   cleanup();status('Creating your room…');
+   try{peer=new Peer();}catch(e){status('Could not start the online connection. Please reload and try again.','bad');return;}
+   peer.on('open',id=>{
+     room=id;side='w';startGame();connected=false;gameMessage('Room created. Share the code and wait for your opponent.');
+     peer.on('connection',c=>{
+       if(conn){c.close();return;}
+       conn=c;conn.on('open',()=>{connected=true;conn.send({type:'profile',name:playerName});conn.send({type:'ready'});gameMessage('Opponent connected. White moves first.');render();});
+       conn.on('data',handleData);conn.on('close',()=>{connected=false;gameMessage('Opponent disconnected.');});
+       conn.on('error',()=>gameMessage('Connection interrupted. Please try again.'));
+     });
+   });
+   peer.on('error',e=>{status('Connection error: '+(e.type||'unknown')+'. Try again with a fresh room.','bad');});
+ }
+ function joinRoom(){
+   mode='online';
+   if(typeof Peer==='undefined'||typeof Chess==='undefined'){status('The online game libraries did not load. Check your internet connection, then reload this page.','bad');return;}
+   const code=$('joinCode').value.trim();if(!code){status('Enter the room code first.','bad');return;}
+   cleanup();status('Connecting to room…');
+   try{peer=new Peer();}catch(e){status('Could not start the online connection. Please reload and try again.','bad');return;}
+   peer.on('open',()=>{
+     room=code;side='b';conn=peer.connect(code,{reliable:true});
+     conn.on('open',()=>{connected=true;conn.send({type:'profile',name:playerName});conn.send({type:'ready'});startGame();gameMessage('Connected. You are Black; wait for White to move.');});
+     conn.on('data',handleData);
+     conn.on('close',()=>{connected=false;gameMessage('The host disconnected.');});
+     conn.on('error',()=>status('Could not connect. Check the code and try again.','bad'));
+   });
+   peer.on('error',e=>status(e.type==='peer-unavailable'?'Room not found. Check the code and try again.':'Connection error: '+(e.type||'unknown')+'.','bad'));
+ }
+ function startComputer(){cleanup();mode='computer';side='w';room='LOCAL AI';opponentName='MOSTEC Computer';connected=true;startGame();gameMessage('Your turn. MOSTEC Computer is ready.');}
+ function askMostecAI(){
+   const input=$('aiInput'),q=input.value.trim();if(!q)return;
+   const log=$('aiLog');const userLine=document.createElement('div');userLine.style.margin='7px 0';userLine.textContent='You: '+q;log.appendChild(userLine);input.value='';
+   const lower=q.toLowerCase();let answer='';
+   if(lower.includes('hint')||lower.includes('best move')||lower.includes('what should')){
+     if(chess&&!chess.game_over()&&connected&&chess.turn()===side){const moves=chess.moves({verbose:true});let bestMove=moves[0],best=side==='w'?Infinity:-Infinity;for(const m of moves){chess.move({from:m.from,to:m.to,promotion:m.promotion||'q'});const score=minimax(2,-Infinity,Infinity);chess.undo();if((side==='w'&&score<best)||(side==='b'&&score>best)){best=score;bestMove=m;}}answer=bestMove?'Try '+bestMove.from.toUpperCase()+' to '+bestMove.to.toUpperCase()+'. I chose it by checking a few possible replies.':'There are no legal moves.';}else answer='It is not your turn right now, or the game has ended. Use the HINT button when it is your turn.';
+   }else if(lower.includes('checkmate'))answer='Checkmate happens when a king is in check and there is no legal move to escape.';
+   else if(lower.includes('castle'))answer='Castling moves your king two squares toward a rook, then the rook jumps to the square beside the king. The path must be clear, and your king cannot castle out of, through, or into check.';
+   else if(lower.includes('en passant'))answer='En passant is a special pawn capture: if an opposing pawn advances two squares from its starting square and lands beside your pawn, you may capture it as though it moved one square. You must do it immediately.';
+   else if(lower.includes('opening'))answer='In the opening, try to control the centre, develop your knights and bishops, and castle your king to safety. Avoid moving the same piece repeatedly without a reason.';
+   else if(lower.includes('fork'))answer='A fork is a move where one piece attacks two or more enemy pieces at once. Knights are especially good at creating forks.';
+   else if(lower.includes('position')||lower.includes('board')||lower.includes('who is winning'))answer=chess?(chess.in_check()?'The side to move is in check.':'Look at king safety, material, piece activity and control of the centre. I can suggest a candidate move with the HINT button.'):'Start a game and I can help explain the position.';
+   else if(lower.includes('hello')||lower.includes('hi'))answer='Hello, '+playerName+'! Ready to sharpen your chess skills? Ask me about a move, a rule or a strategy.';
+   else answer='I can help with chess rules, openings, tactics, checkmate, castling, en passant and move suggestions. Try asking: “What is a fork?” or “What move should I consider?”';
+   const reply=document.createElement('div');reply.style.margin='7px 0';reply.textContent='MOSTEC AI: '+answer;log.appendChild(reply);log.scrollTop=log.scrollHeight;
+ }
+ $('askAiBtn').onclick=askMostecAI;$('aiInput').addEventListener('keydown',e=>{if(e.key==='Enter')askMostecAI();});
+ $('saveNameBtn').onclick=saveUsername;renderHistory();
+ $('computerBtn').onclick=startComputer;
+ $('hintBtn').onclick=showHint;
+ $('soundBtn').onclick=()=>{soundEnabled=!soundEnabled;$('soundBtn').textContent='SOUND: '+(soundEnabled?'ON':'OFF');if(soundEnabled)tone(520,.1);};
+ $('musicBtn').onclick=()=>{if(musicEnabled)stopMusic();else startMusic();};
+ $('sendChat').onclick=sendChat;$('chatInput').addEventListener('keydown',e=>{if(e.key==='Enter')sendChat();});
+ $('playBtn').onclick=()=>show('lobby');$('howBtn').onclick=()=>show('help');$('helpBack').onclick=()=>show('home');$('backHome').onclick=()=>{cleanup();show('home');};
+ $('createBtn').onclick=createRoom;$('joinBtn').onclick=joinRoom;
+ $('copyCode').onclick=()=>{if(!room)return;const t=$('roomCode').textContent;if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(()=>gameMessage('Room code copied.')).catch(()=>gameMessage('Select and copy the room code above.'));else gameMessage('Select and copy the room code above.');};
+ $('flipBtn').onclick=()=>{flipped=!flipped;render();};
+ $('leaveBtn').onclick=()=>{cleanup();chess=null;hintMove=null;show('lobby');status('You left the match.');};
+ $('joinCode').addEventListener('input',e=>e.target.value=e.target.value.replace(/\s/g,''));
+})();
+</script>
+</body>
+</html>
