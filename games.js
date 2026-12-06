@@ -21,6 +21,22 @@ window.MOSTEC_GAMES = [
     notes: 'Responsive touch controls, private-room peer-to-peer play and in-match chat. Requires internet; test across devices before public release.'
   },
   {
+    id: 'mostec-chess',
+    title: 'MOSTEC CHESS',
+    genre: 'Strategy / Board Games',
+    status: 'available',
+    platform: 'Web browser · Desktop + Mobile',
+    version: '1.3',
+    size: 'Play in browser',
+    description: 'Challenge the computer or play online with a friend using a room code. Includes usernames, match history, sound, hints and MOSTEC AI chess help.',
+    cover: '',
+    downloadUrl: '',
+    playUrl: 'games/chess/index.html',
+    releaseDate: 'Beta',
+    requirements: 'Modern browser and internet connection for online multiplayer',
+    notes: 'Online multiplayer uses PeerJS. Connection quality and smart-TV compatibility depend on the browser and network.'
+  },
+  {
     id: 'project-striker',
     title: 'PROJECT STRIKER',
     genre: 'Sports',
