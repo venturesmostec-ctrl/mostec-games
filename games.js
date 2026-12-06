@@ -5,6 +5,22 @@
  */
 window.MOSTEC_GAMES = [
   {
+    id: 'frame-by-frame',
+    title: 'FRAME BY FRAME',
+    genre: 'Visual Quiz / Entertainment',
+    status: 'available',
+    platform: 'Web browser · Desktop + Mobile',
+    version: '1.0 Watch Party Beta',
+    size: 'Play in browser',
+    description: 'A visual mystery game with original illustrated scenes. Reveal each image frame by frame, identify the movie or story and compete with friends.',
+    cover: '',
+    downloadUrl: '',
+    playUrl: 'games/frame-by-frame/index.html',
+    releaseDate: 'Beta',
+    requirements: 'Modern browser; internet connection required for multiplayer',
+    notes: 'Ten-question solo screening with personal-best tracking, plus room-code peer-to-peer watch parties. Host controls image reveals and round progression.'
+  },
+  {
     id: 'guess-the-place',
     title: 'GUESS THE PLACE',
     genre: 'Quiz / Geography',
