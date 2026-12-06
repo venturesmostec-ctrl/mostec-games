@@ -5,6 +5,22 @@
  */
 window.MOSTEC_GAMES = [
   {
+    id: 'guess-the-place',
+    title: 'GUESS THE PLACE',
+    genre: 'Quiz / Geography',
+    status: 'available',
+    platform: 'Web browser · Desktop + Mobile',
+    version: '1.0 Multiplayer Beta',
+    size: 'Play in browser',
+    description: 'Explore the world through clever clues. Play a timed solo expedition or challenge friends in a live room-code match.',
+    cover: '',
+    downloadUrl: '',
+    playUrl: 'games/guess-the-place/index.html',
+    releaseDate: 'Beta',
+    requirements: 'Modern browser; internet connection required for multiplayer',
+    notes: 'Ten-question solo rounds with personal-best tracking, plus peer-to-peer room-code multiplayer. The host keeps the room open for the match.'
+  },
+  {
     id: 'bano-3d',
     title: 'BANO 3D',
     genre: 'Sports / Classic Games',
